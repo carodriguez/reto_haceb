@@ -1,0 +1,61 @@
+@model gestion.demanda.haceb.webapp.DTOs.LoginRequest
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestión Demanda Haceb</title>
+
+    
+</head>
+
+<body>
+    <div class="container page-container">
+        <div class="row w-100 justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6 d-flex justify-content-center mt-5">
+                <div class="login-form-card">
+                    <h3 class="mb-3 text-center">Gestión Demanda Haceb</h3>
+
+                    <form id="loginForm" asp-action="Login" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="NombreUsuario" class="form-label">Usuario</label>
+                            <input asp-for="NombreUsuario" id="NombreUsuario" class="form-control" placeholder="Ingrese su usuario" autofocus />
+                            <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label">Contraseña</label>
+                            <input asp-for="Password" id="Password" type="password" class="form-control" placeholder="Ingrese su contraseña" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button id="btnLogin" type="submit" class="btn btn-primary">
+                                Iniciar Sesión
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+  
+    @section Scripts {
+        <script src="~/js/login/login.js"></script>
+
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>
+</html>

@@ -1,0 +1,175 @@
+@{
+    ViewData["Title"] = "Demandas";
+}
+
+@* Usar el layout principal *@
+@{
+    Layout = "_Layout";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-action="Index" asp-controller="Home"><i class="fa-solid fa-house"></i></a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">Demandas</li>
+    </ol>
+</nav>
+
+<div class="d-flex mb-3">
+    <h4 class="mb-0">Demandas</h4>
+    <div class="ms-auto">
+        <button id="BtnCrearDemanda" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Nueva Demanda
+        </button>
+        <button id="BtnRecargar" class="btn btn-success ms-2" title="Recargar datos">
+            <i class="fa-solid fa-rotate"></i>
+        </button>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="tblDemandas" class="table table-bordered table-sm" width="100%">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Código</th>
+                        <th>Título</th>
+                        <th>Solicitante</th>
+                        <th>Estado</th>
+                        <th>Prioridad</th>
+                        <th>Fecha</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* Modal simple para crear demanda *@
+<div class="modal fade" id="modalCrearDemanda" tabindex="-1" aria-labelledby="modalCrearDemandaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="formCrearDemanda">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCrearDemandaLabel">Crear Demanda</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="Codigo" class="form-label">Código</label>
+                        <input id="Codigo" name="Codigo" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="Titulo" class="form-label">Título</label>
+                        <input id="Titulo" name="Titulo" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="Descripcion" class="form-label">Descripción</label>
+                        <textarea id="Descripcion" name="Descripcion" class="form-control" rows="4"></textarea>
+                    </div>
+                    @* Ajusta campos según DemandaRequestDto *@
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="BtnGuardarDemanda" type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Demandas/index.js"></script>
+}@{
+    ViewData["Title"] = "Demandas";
+}
+
+@* Usar el layout principal *@
+@{
+    Layout = "_Layout";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-action="Index" asp-controller="Home"><i class="fa-solid fa-house"></i></a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">Demandas</li>
+    </ol>
+</nav>
+
+<div class="d-flex mb-3">
+    <h4 class="mb-0">Demandas</h4>
+    <div class="ms-auto">
+        <button id="BtnCrearDemanda" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Nueva Demanda
+        </button>
+        <button id="BtnRecargar" class="btn btn-success ms-2" title="Recargar datos">
+            <i class="fa-solid fa-rotate"></i>
+        </button>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="tblDemandas" class="table table-bordered table-sm" width="100%">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Código</th>
+                        <th>Título</th>
+                        <th>Solicitante</th>
+                        <th>Estado</th>
+                        <th>Prioridad</th>
+                        <th>Fecha</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* Modal simple para crear demanda *@
+<div class="modal fade" id="modalCrearDemanda" tabindex="-1" aria-labelledby="modalCrearDemandaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="formCrearDemanda">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCrearDemandaLabel">Crear Demanda</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="Codigo" class="form-label">Código</label>
+                        <input id="Codigo" name="Codigo" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="Titulo" class="form-label">Título</label>
+                        <input id="Titulo" name="Titulo" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="Descripcion" class="form-label">Descripción</label>
+                        <textarea id="Descripcion" name="Descripcion" class="form-control" rows="4"></textarea>
+                    </div>
+                    @* Ajusta campos según DemandaRequestDto *@
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="BtnGuardarDemanda" type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Demandas/index.js"></script>
+}

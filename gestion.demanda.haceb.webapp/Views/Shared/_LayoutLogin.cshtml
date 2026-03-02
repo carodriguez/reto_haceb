@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestión Demandas TI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <!--Paleta colores haceb-->
+    <link href="~/css/coloreshaceb.css" rel="stylesheet" />
+
+
+    <!--Todos plugins-->
+    <!--Font Awesome-->
+    <link href="~/lib/fontawesome6.2.0/css/all.min.css" rel="stylesheet" />
+
+
+    <!--Data tables jquery-->
+    <link href="~/lib/DataTables/datatables.min.css" type="text/css" rel="stylesheet" />
+
+
+    <!--Sweet alert -->
+    <link href="~/lib/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet" />
+
+    <!--Estilos de los select2 para busqueda autocompletado-->
+    <link href="~/lib/select2/css/select2.min.css" rel="stylesheet" />
+    <link href="~/lib/select2/ThemeBoostrap/dist/select2-bootstrap4.min.css" rel="stylesheet" />
+
+
+</head>
+<body>
+  
+    <div class="container-fluid">
+        <!--Sweet alert 2-->
+
+        <script src="~/lib/sweetalert2/dist/sweetalert2.min.js" asp-append-version="true"></script>
+        <partial name="_NotificationPartial" />
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!--Todos plugins-->
+    <!--Muestra las notificaciones con Sweet Alert-->
+    <script src="~/js/notificacion.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

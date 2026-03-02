@@ -1,0 +1,165 @@
+@model gestion.demanda.haceb.webapp.ViewModels.DemandaDetalleVM
+
+<div class="modal-header" style="background: linear-gradient(135deg, var(--haceb-primary) 0%, var(--haceb-primary-dark) 100%); border-bottom: none;">
+    <h4 style="color: var(--haceb-text-2); font-weight: 700;">
+        <i class="fa-solid fa-file-alt"></i> Detalle de Demanda
+    </h4>
+    <a class="close" data-dismiss="modal" aria-label="Close" style="color: var(--haceb-text-2); opacity: 0.8;">
+        <span aria-hidden="true">&times;</span>
+    </a>        
+</div>
+
+<div class="container-fluid" style="background: var(--haceb-surface);">
+    <div class="mb-4 pt-3">
+
+        <!-- Código y estado -->
+        <div class="d-flex align-items-center mb-3">
+            <span style="background: var(--haceb-text-2); color: var(--haceb-surface); padding: 6px 12px; border-radius: 4px; font-weight: 600; font-size: 0.9rem;">
+                @Model.Codigo
+            </span>
+            @if (Model.EstaCerrada)
+            {
+                <span style="background: var(--haceb-muted); color: var(--haceb-surface); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; margin-left: 10px;">
+                    <i class="fas fa-lock me-1"></i> Cerrada
+                </span>
+            }
+        </div>
+
+        <!-- Título -->
+        <div class="form-group mb-3">
+            <label style="color: var(--haceb-muted); font-size: 0.85rem; font-weight: 600;">
+                <i class="fas fa-heading me-1"></i> Título
+            </label>
+            <p style="color: var(--haceb-text-2); font-size: 1.1rem; font-weight: 700; margin-bottom: 0;">
+                @Model.Titulo
+            </p>
+        </div>
+
+        <!-- Tipo, Estado, Prioridad -->
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <div style="background: var(--haceb-bg); border-radius: 8px; padding: 12px; border-left: 4px solid var(--haceb-primary);">
+                    <label style="color: var(--haceb-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">
+                        <i class="fas fa-tag me-1"></i> Tipo
+                    </label>
+                    <p style="color: var(--haceb-text-2); font-weight: 600; margin-bottom: 0;">@Model.TipoNombre</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="background: var(--haceb-bg); border-radius: 8px; padding: 12px; border-left: 4px solid var(--haceb-accent);">
+                    <label style="color: var(--haceb-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">
+                        <i class="fas fa-flag me-1"></i> Estado
+                    </label>
+                    <p style="margin-bottom: 0;">
+                        @if (Model.EstaCerrada)
+                        {
+                            <span style="background: var(--haceb-muted); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem;">
+                                @Model.EstadoNombre
+                            </span>
+                        }
+                        else
+                        {
+                            <span style="background: var(--haceb-primary); color: var(--haceb-text-2); padding: 3px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;">
+                                @Model.EstadoNombre
+                            </span>
+                        }
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="background: var(--haceb-bg); border-radius: 8px; padding: 12px; border-left: 4px solid var(--haceb-primary-dark);">
+                    <label style="color: var(--haceb-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">
+                        <i class="fas fa-exclamation-circle me-1"></i> Prioridad
+                    </label>
+                    <p style="color: var(--haceb-text-2); font-weight: 600; margin-bottom: 0;">@Model.PrioridadNombre</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Descripción -->
+        <div class="form-group mb-3">
+            <label style="color: var(--haceb-muted); font-size: 0.85rem; font-weight: 600;">
+                <i class="fas fa-align-left me-1"></i> Descripción
+            </label>
+            <div style="background: var(--haceb-bg); border: 1px solid var(--haceb-border); border-radius: 8px; padding: 15px; min-height: 80px; white-space: pre-wrap; color: var(--haceb-text);">
+                @(Model.Descripcion ?? "Sin descripción")
+            </div>
+        </div>
+
+        <hr style="border-color: var(--haceb-border);" />
+
+        <!-- Solicitante y Asignado -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--haceb-primary); display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                        <i class="fas fa-user" style="color: var(--haceb-text-2); font-size: 1.1rem;"></i>
+                    </div>
+                    <div>
+                        <label style="color: var(--haceb-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0;">
+                            Solicitante
+                        </label>
+                        <p style="color: var(--haceb-text-2); font-weight: 600; margin-bottom: 0;">@Model.SolicitanteNombre</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--haceb-accent); display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                        <i class="fas fa-user-check" style="color: var(--haceb-text-2); font-size: 1.1rem;"></i>
+                    </div>
+                    <div>
+                        <label style="color: var(--haceb-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0;">
+                            Asignado a
+                        </label>
+                        <p style="color: var(--haceb-text-2); font-weight: 600; margin-bottom: 0;">
+                            @(Model.AsignadoANombre ?? "Sin asignar")
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border-color: var(--haceb-border);" />
+
+        <!-- Fechas -->
+        <div class="row" style="font-size: 0.85rem;">
+            <div class="col-md-4 mb-2">
+                <div style="color: var(--haceb-muted);">
+                    <i class="fas fa-calendar-plus me-1" style="color: var(--haceb-primary);"></i>
+                    <strong>Creación</strong>
+                </div>
+                <div style="color: var(--haceb-text-2); font-weight: 500;">
+                    @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")
+                </div>
+            </div>
+            <div class="col-md-4 mb-2">
+                <div style="color: var(--haceb-muted);">
+                    <i class="fas fa-calendar-alt me-1" style="color: var(--haceb-accent);"></i>
+                    <strong>Actualización</strong>
+                </div>
+                <div style="color: var(--haceb-text-2); font-weight: 500;">
+                    @Model.FechaActualizacion.ToString("dd/MM/yyyy HH:mm")
+                </div>
+            </div>
+            @if (Model.FechaCierre.HasValue)
+            {
+                <div class="col-md-4 mb-2">
+                    <div style="color: var(--haceb-muted);">
+                        <i class="fas fa-calendar-check me-1" style="color: var(--haceb-muted);"></i>
+                        <strong>Cierre</strong>
+                    </div>
+                    <div style="color: var(--haceb-text-2); font-weight: 500;">
+                        @Model.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="modal-footer" style="border-top: 1px solid var(--haceb-border); background: var(--haceb-bg); margin: 0 -15px -16px -15px; padding: 15px; border-radius: 0 0 8px 8px;">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                <i class="fas fa-times"></i> Cerrar
+            </button>
+        </div>
+    </div>
+</div>

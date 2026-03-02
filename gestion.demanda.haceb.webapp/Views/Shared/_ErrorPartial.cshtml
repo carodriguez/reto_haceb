@@ -1,0 +1,19 @@
+@model string
+
+<div class="modal-header bg-danger text-white">
+    <h5 class="modal-title">
+        <i class="fas fa-exclamation-triangle me-2"></i> Error
+    </h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+</div>
+
+<div class="modal-body text-center py-4">
+    <i class="fas fa-exclamation-circle fa-3x text-danger mb-3"></i>
+    <p class="mb-0">@Model</p>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        <i class="fas fa-times"></i> Cerrar
+    </button>
+</div>

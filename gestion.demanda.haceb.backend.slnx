@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Application/">
+    <Project Path="gestion.demanda.haceb.application/gestion.demanda.haceb.application.csproj" />
+  </Folder>
+  <Folder Name="/src/Domain/">
+    <Project Path="gestion.demanda.haceb.domain/gestion.demanda.haceb.domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="gestion.demanda.haceb.infrastructure/gestion.demanda.haceb.infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="gestion.demanda.haceb.api/gestion.demanda.haceb.api.csproj" />
+    <Project Path="gestion.demanda.haceb.webapp/gestion.demanda.haceb.webapp.csproj" Id="5e796c40-fdd6-4894-921b-1416948da394" />
+  </Folder>
+  <Folder Name="/src/Test/">
+    <Project Path="gestion.demanda.haceb.test/gestion.demanda.haceb.test.csproj" />
+  </Folder>
+</Solution>

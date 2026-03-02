@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestión Demandas TI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <!--Paleta coresl haceb-->
+    <link href="~/css/coloreshaceb.css" rel="stylesheet" />
+
+    <!--Todos plugins-->
+    <!--Font Awesome-->
+    <link href="~/lib/fontawesome6.2.0/css/all.min.css" rel="stylesheet" />
+
+    <!--Data tables jquery-->
+    <link href="~/lib/datatables/datatables.min.css" rel="stylesheet" />
+ 
+
+    <!--Data table jquery Search Panes-->
+    <link href="~/lib/datatables/searchbuilder-1.6.0/css/searchbuilder.bootstrap4.min.css" rel="stylesheet" />
+    <link href="~/lib/datatables/searchpanes-2.2.0/css/searchpanes.bootstrap4.min.css" rel="stylesheet" />
+    <link href="~/lib/datatables/select-1.7.0/css/select.bootstrap4.min.css" rel="stylesheet" />
+    <link href="~/lib/datatables/datetime-1.5.1/css/datatables.datetime.min.css" rel="stylesheet" />
+
+    <!--Data table jquery Columns-->
+    <link href="~/lib/datatables/fixedheader-3.4.0/css/fixedheader.bootstrap4.min.css" rel="stylesheet" />
+
+    <!--Sweet alert -->
+    <link href="~/lib/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet" />
+
+
+    <!--Estilos del boton subir al incio-->
+    <link href="~/css/estilobotonsubir.css" rel="stylesheet" />
+
+    <!--Autorización de usuario-->
+
+
+</head>
+<body>
+
+
+    @{
+        var claimsIdentity = User.Identity as System.Security.Claims.ClaimsIdentity;
+        if (claimsIdentity != null)
+        {
+            if (claimsIdentity.IsAuthenticated)
+            {
+                ViewBag.claimsRole = claimsIdentity.FindFirst(System.Security.Claims.ClaimTypes.Role).Value;
+                ViewBag.usuario = claimsIdentity.FindFirst(System.Security.Claims.ClaimTypes.Name).Value;
+            }
+        }
+    }
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="~/">
+                <img src="https://hacebco.vtexassets.com/assets/vtex.file-manager-graphql/images/e0be60d0-17e4-48bd-97b3-633d832c4ab1___0ea22f28cb4e09e265cc26c4fa5309bf.png" alt="Haceb" height="40" class="d-inline-block align-top" asp-append-version="true" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Inicio <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                    @if (ViewBag.claimsRole == "Administrador")
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                                Maestros
+                            </a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="#">Action</a>
+                                <a class="dropdown-item" href="#">Another action</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#">Something else here</a>
+                            </div>
+                        </li>
+                    }
+
+                    <li class="nav-item">
+                        <a class="nav-link disabled">Disabled</a>
+                    </li>
+                </ul>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <ul class="navbar-nav ml-auto">
+                        <!-- Add this line to align Dropdown2 to the right -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-user text-primary"></i>  Hola, @User.Claims.Single(x => x.Type == "FullName").Value !
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                @{
+
+                                    ViewBag.UsuarioId = claimsIdentity.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier).Value;
+                                }
+
+                                <form asp-area="Cuenta" asp-controller="Auth" asp-action="Logout" method="post" id="logoutForm">
+
+                                    <button type="submit" class="dropdown-item">Salir  <i class="fas fa-sign-out-alt"></i></button>
+
+                                </form>
+                            </div>
+                        </li>
+                    </ul>
+
+
+                }
+
+            </div>
+        </nav>
+
+
+    </header>
+
+
+    <div class="container-fluid">
+
+        <!--Sweet alert 2-->
+        <script src="~/lib/sweetalert2/dist/sweetalert2.min.js" asp-append-version="true"></script>
+        <partial name="_NotificationPartial" />
+
+        <main role="main" class="pb-3 mt-3">
+
+
+            @RenderBody()
+
+            <!--Boton para subir al inicio de la pagina-->
+            <button class="button" onclick="subirInicio()" id="btnSubirInicio"> <i class="fas fa-chevron-up fa-lg text-white"></i> </button>
+
+        </main>
+
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container text-center">
+            Powered by - Haceb  &copy; 2026
+        </div>
+    </footer>
+
+    <div class="modal fade" role="dialog" id="WishListModal" aria-labelledby="CustomerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content" id="WishListModalBody">
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!--Data table jquery-->
+    <script src="~/lib/DataTables/datatables.min.js"></script>
+
+    <!--Data table jquery Buttons-->
+    <script src="~/lib/datatables/buttons-2.4.2/js/buttons.html5.min.js"></script>
+    <script src="~/lib/datatables/buttons-2.4.2/js/buttons.print.min.js"></script>
+
+    <!--Data table jquery Search Panes-->
+    <script src="~/lib/datatables/searchbuilder-1.6.0/js/searchbuilder.bootstrap4.min.js"></script>
+    <script src="~/lib/datatables/searchpanes-2.2.0/js/searchpanes.bootstrap4.min.js"></script>
+    <script src="~/lib/datatables/select-1.7.0/js/select.bootstrap4.min.js"></script>
+    <script src="~/lib/datatables/datetime-1.5.1/js/datatables.datetime.min.js"></script>
+    <script src="~/lib/datatables/fixedheader-3.4.0/js/datatables.fixedheader.min.js"></script>
+
+    <script src="~/lib/datatables/select-1.7.0/js/datatables.select.js"></script>
+    <script src="~/lib/datatables/select-1.7.0/js/select.datatables.js"></script>
+
+
+
+    <!--Js para el boton subir al inicio de la pagina-->
+    <script src="~/js/subirinciopagina.js"></script>
+
+    <!--Muestra las notificaciones con Sweet Alert-->
+    <script src="~/js/notificacion.js"></script>
+
+    <!--Complemento de moment Js formatos fecha y calculos de fechas-->
+    <script src="~/lib/moment/moment.js"></script>
+
+
+
+    @RenderSection("Scripts", required: false)
+
+
+
+</body>
+</html>

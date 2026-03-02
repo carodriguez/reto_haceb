@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="jumbotron text-center">
+        <h1 class="display-4">Bienvenido a Gestión de Demandas TI</h1>
+        <p class="lead">
+            Registra, clasifica y da seguimiento a solicitudes de tecnología de forma simple y ordenada.
+        </p>
+        <hr class="my-4" />
+        <p class="mb-4">
+            Crea una demanda, filtra por <strong>tipo</strong> y <strong>estado</strong>, y revisa el detalle para facilitar el seguimiento.
+        </p>
+
+        <div class="d-flex justify-content-center flex-wrap">
+            <a class="btn btn-primary btn-lg mr-2 mb-2"
+               asp-controller="Demandas"
+               asp-action="CrearDemanda">
+                Crear demanda
+            </a>
+
+            <a class="btn btn-outline-secondary btn-lg mb-2"
+               asp-controller="Demandas"
+               asp-action="Index">
+                Ver demandas
+            </a>
+        </div>
+
+        <small class="text-muted d-block mt-3">
+            MVP • WebApp + API • Autenticación por cookies
+        </small>
+    </div>
+
+    <div class="row">
+        <div class="col-md-7 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">¿Qué puedes hacer aquí?</h5>
+                    <ul class="mb-0">
+                        <li>Crear una demanda con su <strong>tipo</strong> y <strong>prioridad</strong>.</li>
+                        <li>Consultar el listado y filtrar por <strong>tipo</strong> y <strong>estado</strong>.</li>
+                        <li>Ver el detalle de cada demanda.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="text-uppercase text-muted">Flujo recomendado</h6>
+                    <ol class="mb-0">
+                        <li><strong>Registrar</strong> la demanda</li>
+                        <li><strong>Clasificar</strong> (tipo / prioridad)</li>
+                        <li><strong>Seguimiento</strong> por estado</li>
+                        <li><strong>Cierre</strong> cuando se resuelva</li>
+                    </ol>
+                    <small class="text-muted d-block mt-3">
+                        Tip: Gestor TI ve todas; Solicitante ve las suyas.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

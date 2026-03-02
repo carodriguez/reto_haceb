@@ -1,0 +1,144 @@
+﻿@model gestion.demanda.haceb.webapp.ViewModels.CrearDemandaVM
+
+@{
+    ViewData["Title"] = "Crear Demanda";
+}
+
+<div class="container-fluid mt-4">
+   
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-action="Index" asp-controller="Home"><i class="fa-solid fa-house"></i></a>
+            </li>
+            <li class="breadcrumb-item">
+                <a asp-action="Index" asp-controller="Demandas">Demandas</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Crear Demanda</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white d-flex align-items-center">
+                    <h5 class="card-title mb-0"><i class="fa-solid fa-plus text-secondary me-2"></i> Detalle de la demanda</h5>
+                </div>
+
+                <form id="form-crearDemanda" asp-action="CrearDemanda" asp-controller="Demandas" method="post" class="card-body needs-validation" novalidate>
+
+                    <p> Registra una solicitud de TI para que el equipo pueda gestionarla eficientemente, complete los campos obligatorios (<span class="text-warning"><b>*</b></span>).</p>
+                  
+
+                    @Html.AntiForgeryToken()
+                    <input asp-for="SolicitanteId" type="hidden" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label for="Titulo" class="form-label">Título <span class="text-warning"><b>*</b></span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="fas fa-tasks text-primary"></i></span>
+                            <input id="Titulo" name="Titulo" asp-for="Titulo" class="form-control" placeholder="Ej. Problema con impresora en oficina X" />
+                        </div>
+                        <span asp-validation-for="Titulo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="TipoId" class="form-label">Tipo de demanda <span class="text-warning"><b>*</b></span></label>
+                        @Html.DropDownListFor(m => m.TipoId, new SelectList(Model.Tipos, "TipoId", "Nombre"), "-- Seleccione --", new { @class = "form-control", id = "TipoId" })
+                        <span asp-validation-for="TipoId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Descripcion" class="form-label">Descripción <span class="text-warning"><b>*</b></span></label>
+                        <textarea id="Descripcion" name="Descripcion" asp-for="Descripcion" rows="5" class="form-control" placeholder="Describa el problema con el mayor detalle posible (pasos para reproducir, impacto, screenshots, etc.)"></textarea>
+                        <span asp-validation-for="Descripcion" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row gy-3">
+                        <div class="col-sm-6 col-md-4">
+                            <label for="Prioridad" class="form-label">Prioridad</label>
+                            <select id="Prioridad" name="Prioridad" class="form-control">
+                                <option value="0">Baja</option>
+                                <option value="1">Media</option>
+                                <option value="2">Alta</option>
+                                <option value="3">Crítica</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-6 col-md-4">
+                            <label for="EstadoId" class="form-label">Estado</label>
+                            @Html.DropDownListFor(m => m.EstadoId, new SelectList(Model.Estados, "EstadoId", "Nombre"), "-- Seleccione --", new { @class = "form-control", id = "EstadoId" })
+                            <span asp-validation-for="EstadoId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-sm-12 col-md-4">
+                            <label for="AsignadoAId" class="form-label">Asignado a (Id)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-user-check text-secondary"></i></span>
+                                <input id="AsignadoAId" name="AsignadoAId" type="number" class="form-control" placeholder="Id usuario (opcional)" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-start gap-2 mt-4">
+                        <button id="BtnGuardarDemanda" type="submit" class="btn btn-primary mr-3">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                        <a asp-action="Index" asp-controller="Demandas" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Volver
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                    <h6 class="text-uppercase text-muted">Flujo recomendado</h6>
+                    <ol class="mb-3">
+                        <li><strong>Registrar</strong> la demanda</li>
+                        <li><strong>Clasificar</strong> (tipo / prioridad)</li>
+                        <li><strong>Seguimiento</strong> por estado</li>
+                        <li><strong>Cierre</strong> cuando se resuelva</li>
+                    </ol>
+
+                    
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const form = document.getElementById('form-crearDemanda');
+            const btn = document.getElementById('BtnGuardarDemanda');
+
+            form.addEventListener('submit', function (e) {
+                // Validación mínima en cliente
+                const titulo = document.getElementById('Titulo').value?.trim();
+                const descripcion = document.getElementById('Descripcion').value?.trim();
+                const tipoId = document.getElementById('TipoId').value;
+
+                if (!titulo || !descripcion || !tipoId) {
+                    e.preventDefault();
+                    Swal.fire({ icon: 'warning', title: 'Atención', text: 'Complete los campos requeridos: Título, Tipo y Descripción.' });
+                    return;
+                }
+
+                // Mostrar procesando y deshabilitar botón
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Procesando...';
+            });
+        })();
+    </script>
+
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+

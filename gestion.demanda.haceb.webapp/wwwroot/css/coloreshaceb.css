@@ -1,0 +1,222 @@
+﻿/* =========================
+   PALETA HACEB (Global)
+   ========================= */
+:root {
+    --haceb-primary: #BBD301;
+    --haceb-primary-dark: #A9BF00;
+    --haceb-primary-soft: #C3D824;
+    --haceb-accent: #D4D95B;
+    --haceb-text: #333333;
+    --haceb-text-2: #2F2F31;
+    --haceb-bg: #F4F3F5;
+    --haceb-surface: #FFFFFF;
+    --haceb-border: #E3E3D1;
+    --haceb-muted: #A8A5A0;
+}
+
+/* =========================
+   GLOBAL (Inputs / Focus)
+   ========================= */
+body {
+    background: var(--haceb-bg);
+    color: var(--haceb-text);
+}
+
+.form-control {
+    border-color: var(--haceb-border) !important;
+    color: var(--haceb-text) !important;
+}
+
+    .form-control::placeholder {
+        color: var(--haceb-muted) !important;
+    }
+
+    .form-control:focus {
+        border-color: var(--haceb-primary-dark) !important;
+        box-shadow: 0 0 0 .2rem rgba(187,211,1,.25) !important;
+    }
+
+/* =========================
+   GLOBAL (Botones Bootstrap)
+   - NO cambia tamaños/estilos, solo colores
+   ========================= */
+.btn-primary {
+    background-color: var(--haceb-primary) !important;
+    border-color: var(--haceb-primary-dark) !important;
+    color: var(--haceb-text-2) !important;
+}
+
+    .btn-primary:hover {
+        background-color: var(--haceb-primary-dark) !important;
+        border-color: var(--haceb-primary-dark) !important;
+        color: var(--haceb-text-2) !important;
+    }
+
+    .btn-primary:focus,
+    .btn-primary.focus {
+        box-shadow: 0 0 0 .2rem rgba(187,211,1,.35) !important;
+    }
+
+    .btn-primary:active,
+    .btn-primary.active,
+    .show > .btn-primary.dropdown-toggle {
+        background-color: var(--haceb-primary-dark) !important;
+        border-color: var(--haceb-primary-dark) !important;
+        color: var(--haceb-text-2) !important;
+    }
+
+    .btn-primary.disabled,
+    .btn-primary:disabled {
+        background-color: rgba(187,211,1,.55) !important;
+        border-color: rgba(169,191,0,.55) !important;
+        color: rgba(47,47,49,.75) !important;
+    }
+
+/* Outline Success -> Haceb */
+.btn-outline-success {
+    color: var(--haceb-primary-dark) !important;
+    border-color: var(--haceb-primary-dark) !important;
+}
+
+    .btn-outline-success:hover {
+        background-color: var(--haceb-primary) !important;
+        border-color: var(--haceb-primary-dark) !important;
+        color: var(--haceb-text-2) !important;
+    }
+
+    .btn-outline-success:focus,
+    .btn-outline-success.focus {
+        box-shadow: 0 0 0 .2rem rgba(187,211,1,.25) !important;
+    }
+
+/* =========================
+   LOGIN (Card / Fondo / Imagen)
+   ========================= */
+.page-container {
+    min-height: calc(100vh - 120px);
+}
+
+body.login-page { /* opcional: si quieres solo en login, agrega class="login-page" al body */
+    background: radial-gradient(1200px 600px at 20% 10%, rgba(187,211,1,.20), transparent 60%), radial-gradient(900px 500px at 90% 20%, rgba(212,217,91,.18), transparent 55%), var(--haceb-bg);
+}
+
+.login-form-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 12px;
+    background: var(--haceb-surface);
+    border: 1px solid var(--haceb-border);
+}
+
+    .login-form-card h3 {
+        color: var(--haceb-text-2);
+        font-weight: 800;
+    }
+
+    .login-form-card .form-label {
+        color: var(--haceb-text-2);
+        font-weight: 600;
+        font-size: .9rem;
+    }
+
+.login-image {
+    max-width: 90%;
+    width: auto;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+@@media (max-width: 767.98px) {
+    .col-md-6.d-none.d-md-flex {
+        display: none !important;
+    }
+
+    .login-form-card {
+        padding: 1.25rem;
+        max-width: 100%;
+    }
+}
+
+/* Validaciones */
+.text-danger {
+    color: #2F2F31 !important;
+}
+
+/* =========================
+   NAVBAR (Bootstrap 4)
+   ========================= */
+.navbar.navbar-light {
+    background-color: var(--haceb-surface) !important;
+    border-bottom: 1px solid var(--haceb-border);
+}
+
+    .navbar.navbar-light .navbar-brand,
+    .navbar.navbar-light .nav-link {
+        color: var(--haceb-text-2) !important;
+    }
+
+        .navbar.navbar-light .nav-link:hover,
+        .navbar.navbar-light .navbar-brand:hover {
+            color: var(--haceb-primary-dark) !important;
+        }
+
+    .navbar.navbar-light .nav-item.active .nav-link {
+        color: var(--haceb-text-2) !important;
+        font-weight: 700;
+    }
+
+        .navbar.navbar-light .nav-item.active .nav-link::after {
+            content: "";
+            display: block;
+            height: 3px;
+            margin-top: 6px;
+            background: var(--haceb-primary);
+            border-radius: 2px;
+        }
+
+    .navbar.navbar-light .nav-link.disabled {
+        color: var(--haceb-muted) !important;
+    }
+
+    .navbar.navbar-light .navbar-toggler {
+        border-color: var(--haceb-border) !important;
+    }
+
+        .navbar.navbar-light .navbar-toggler:focus {
+            outline: 0;
+            box-shadow: 0 0 0 .2rem rgba(187,211,1,.25);
+        }
+
+    .navbar.navbar-light .dropdown-menu {
+        border: 1px solid var(--haceb-border);
+        border-radius: .5rem;
+    }
+
+    .navbar.navbar-light .dropdown-item {
+        color: var(--haceb-text-2);
+    }
+
+        .navbar.navbar-light .dropdown-item:hover,
+        .navbar.navbar-light .dropdown-item:focus {
+            background: rgba(187,211,1,.18);
+            color: var(--haceb-text-2);
+        }
+
+    .navbar.navbar-light .dropdown-divider {
+        border-top-color: var(--haceb-border);
+    }
+/* Validaciones: usar color danger de Bootstrap, mantener variante Haceb si la necesitas */
+.text-danger {
+    color: #dc3545 !important; /* Bootstrap 4 danger */
+}
+
+/* Si necesitas conservar el color oscuro de Haceb en otros lugares, usa esta clase
+   y aplícala donde quieras (ej. <span class="text-haceb-muted">...</span>) */
+.text-haceb-muted {
+    color: var(--haceb-text-2) !important;
+}
